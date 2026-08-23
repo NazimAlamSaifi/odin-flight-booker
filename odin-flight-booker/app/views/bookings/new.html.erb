@@ -1,0 +1,35 @@
+<h1 style="margin-bottom: 1rem;">Complete Your Booking</h1>
+
+<div style="background-color: #f8f9fa; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+  <h3 style="margin-top: 0;">Flight Summary</h3>
+  <p><strong>From:</strong> <%= @flight.departure_airport.code %></p>
+  <p><strong>To:</strong> <%= @flight.arrival_airport.code %></p>
+  <p><strong>Date & Time:</strong> <%= @flight.start_datetime.strftime("%B %d, %Y at %I:%M %p") %></p>
+</div>
+
+<!-- The Booking Form -->
+<%= form_with model: @booking do |form| %>
+  <%= form.hidden_field :flight_id, value: @flight.id %>
+
+  <h2>Passenger Information</h2>
+  <%= form.fields_for :passengers do |passenger_form| %>
+    <div style="border: 1px solid #ccc; padding: 1rem; margin-bottom: 1rem; border-radius: 6px;">
+      
+      <div style="margin-bottom: 1rem;">
+        <%= passenger_form.label :name, "Full Name" %><br>
+        <%= passenger_form.text_field :name, required: true %>
+      </div>
+
+      <div>
+        <%= passenger_form.label :email, "Email Address" %><br>
+        <%= passenger_form.email_field :email, required: true %>
+      </div>
+      
+    </div>
+  <% end %>
+
+  <div style="margin-top: 2rem;">
+    <%= form.submit "Purchase Tickets" %>
+  </div>
+
+<% end %>
